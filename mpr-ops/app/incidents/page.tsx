@@ -51,8 +51,8 @@ export default function IncidentsPage() {
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-[#e8eaf6]">Incident Command System</h1>
-          <p className="text-sm text-[#8892b0] mt-0.5">
+          <h1 className="text-xl font-bold text-[#F8F4FF]">Incident Command System</h1>
+          <p className="text-sm text-[#D7C4F5] mt-0.5">
             Executive War Room · Centralized issue management · Escalation tracking
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function IncidentsPage() {
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className={`text-xl font-bold ${s.color}`}>{s.value}</div>
-              <div className="text-[10px] text-[#8892b0]">{s.label}</div>
+              <div className="text-[10px] text-[#D7C4F5]">{s.label}</div>
             </div>
           ))}
         </div>
@@ -86,7 +86,7 @@ export default function IncidentsPage() {
       {execEscalated.length > 0 && (
         <div className="rounded-lg border border-purple-500/40 bg-purple-500/10 p-3 flex items-center gap-3">
           <span className="text-xs font-bold text-purple-400">[RULE 3]</span>
-          <div className="text-xs text-[#e8eaf6]">
+          <div className="text-xs text-[#F8F4FF]">
             High severity incident detected → Executive notification sent → Incident command escalated →
             Recovery action deployed.
           </div>
@@ -102,7 +102,7 @@ export default function IncidentsPage() {
               <button
                 key={f}
                 onClick={() => setFilter(f as typeof filter)}
-                className={`px-2 py-0.5 rounded text-[10px] ${filter === f ? "bg-[#4f8ef7] text-white" : "bg-[#22263a] text-[#8892b0] hover:text-[#e8eaf6]"}`}
+                className={`px-2 py-0.5 rounded text-[10px] ${filter === f ? "bg-[#A95BEF] text-white" : "bg-[#2A2848] text-[#D7C4F5] hover:text-[#F8F4FF]"}`}
               >
                 {f}
               </button>
@@ -113,7 +113,7 @@ export default function IncidentsPage() {
               key={inc.id}
               className={`cursor-pointer rounded-lg border p-3 transition-colors ${
                 selected?.id === inc.id
-                  ? "border-[#4f8ef7]/60 bg-[#4f8ef7]/5"
+                  ? "border-[#A95BEF]/60 bg-[#A95BEF]/5"
                   : `${SEV_COLOR[inc.severity]} hover:border-opacity-100`
               }`}
               onClick={() => setSelected(inc)}
@@ -126,8 +126,8 @@ export default function IncidentsPage() {
                   {inc.status}
                 </span>
               </div>
-              <div className="text-xs text-[#e8eaf6] font-medium mt-1">{inc.title}</div>
-              <div className="text-[10px] text-[#8892b0] mt-0.5 flex items-center gap-2">
+              <div className="text-xs text-[#F8F4FF] font-medium mt-1">{inc.title}</div>
+              <div className="text-[10px] text-[#D7C4F5] mt-0.5 flex items-center gap-2">
                 <span className={`px-1.5 py-0.5 rounded ${DEPT_BG[inc.department] ?? "bg-gray-500/20 text-gray-300"}`}>
                   {inc.department}
                 </span>
@@ -150,7 +150,7 @@ export default function IncidentsPage() {
                   <div className={`text-xs font-bold ${SEV_TEXT[selected.severity]}`}>
                     SEVERITY: {selected.severity.toUpperCase()}
                   </div>
-                  <div className="text-base font-bold text-[#e8eaf6] mt-1">{selected.title}</div>
+                  <div className="text-base font-bold text-[#F8F4FF] mt-1">{selected.title}</div>
                 </div>
                 <span className={`text-[10px] px-2 py-0.5 rounded font-medium shrink-0 ${STATUS_COLOR[selected.status]}`}>
                   {selected.status}
@@ -160,8 +160,8 @@ export default function IncidentsPage() {
                 <span className={DEPT_BG[selected.department] ?? "bg-gray-500/20 text-gray-300"}>
                   {selected.department}
                 </span>
-                <span className="text-[#8892b0]">Reported by: {selected.reportedBy}</span>
-                <span className="text-[#8892b0]">{new Date(selected.reportedAt).toLocaleString("en-CA")}</span>
+                <span className="text-[#D7C4F5]">Reported by: {selected.reportedBy}</span>
+                <span className="text-[#D7C4F5]">{new Date(selected.reportedAt).toLocaleString("en-CA")}</span>
                 {selected.guestImpact && (
                   <span className="bg-orange-500/20 text-orange-300 px-1.5 py-0.5 rounded">
                     Guest Impact
@@ -177,30 +177,30 @@ export default function IncidentsPage() {
 
             {/* Description */}
             <div className="mb-4">
-              <div className="text-[10px] font-semibold text-[#8892b0] uppercase mb-1">Incident Description</div>
-              <p className="text-xs text-[#e8eaf6] leading-relaxed">{selected.description}</p>
+              <div className="text-[10px] font-semibold text-[#D7C4F5] uppercase mb-1">Incident Description</div>
+              <p className="text-xs text-[#F8F4FF] leading-relaxed">{selected.description}</p>
             </div>
 
             {/* Assignment */}
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="bg-[#22263a] rounded p-2.5">
-                <div className="text-[10px] text-[#8892b0] mb-1">Assigned To</div>
-                <div className="text-xs font-medium text-[#e8eaf6]">
+              <div className="bg-[#2A2848] rounded p-2.5">
+                <div className="text-[10px] text-[#D7C4F5] mb-1">Assigned To</div>
+                <div className="text-xs font-medium text-[#F8F4FF]">
                   {selected.assignedTo ?? <span className="text-red-400">UNASSIGNED</span>}
                 </div>
               </div>
               {selected.resolvedAt && (
-                <div className="bg-[#22263a] rounded p-2.5">
-                  <div className="text-[10px] text-[#8892b0] mb-1">Resolved At</div>
+                <div className="bg-[#2A2848] rounded p-2.5">
+                  <div className="text-[10px] text-[#D7C4F5] mb-1">Resolved At</div>
                   <div className="text-xs font-medium text-green-400">
                     {new Date(selected.resolvedAt).toLocaleString("en-CA")}
                   </div>
                 </div>
               )}
               {selected.recoveryAction && (
-                <div className="bg-[#22263a] rounded p-2.5 col-span-2">
-                  <div className="text-[10px] text-[#8892b0] mb-1">Recovery Action</div>
-                  <div className="text-xs text-[#e8eaf6]">{selected.recoveryAction}</div>
+                <div className="bg-[#2A2848] rounded p-2.5 col-span-2">
+                  <div className="text-[10px] text-[#D7C4F5] mb-1">Recovery Action</div>
+                  <div className="text-xs text-[#F8F4FF]">{selected.recoveryAction}</div>
                 </div>
               )}
             </div>
@@ -208,21 +208,21 @@ export default function IncidentsPage() {
             {/* Timeline */}
             {selected.updates.length > 0 && (
               <div>
-                <div className="text-[10px] font-semibold text-[#8892b0] uppercase mb-2">
+                <div className="text-[10px] font-semibold text-[#D7C4F5] uppercase mb-2">
                   Response Timeline
                 </div>
-                <div className="space-y-2 border-l border-[#2e3250] pl-4">
+                <div className="space-y-2 border-l border-[#3D3A6B] pl-4">
                   {selected.updates.map((u, i) => (
                     <div key={i} className="relative">
-                      <div className="absolute -left-[1.35rem] top-1 h-2 w-2 rounded-full bg-[#4f8ef7]" />
-                      <div className="text-[10px] text-[#8892b0]">
+                      <div className="absolute -left-[1.35rem] top-1 h-2 w-2 rounded-full bg-[#A95BEF]" />
+                      <div className="text-[10px] text-[#D7C4F5]">
                         {new Date(u.timestamp).toLocaleTimeString("en-CA", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}{" "}
                         · {u.author}
                       </div>
-                      <div className="text-xs text-[#e8eaf6] mt-0.5">{u.note}</div>
+                      <div className="text-xs text-[#F8F4FF] mt-0.5">{u.note}</div>
                     </div>
                   ))}
                 </div>

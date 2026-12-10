@@ -24,32 +24,32 @@ function StaffingEngine({ event }: { event: BEOEvent }) {
   const gap = required - assigned;
 
   return (
-    <div className="mt-3 border-t border-[#2e3250] pt-3">
-      <div className="text-[10px] font-semibold text-[#8892b0] uppercase mb-2">
+    <div className="mt-3 border-t border-[#3D3A6B] pt-3">
+      <div className="text-[10px] font-semibold text-[#D7C4F5] uppercase mb-2">
         Staffing Requirement Engine
       </div>
       <div className="flex gap-4 mb-2">
         <div>
-          <div className="text-lg font-bold text-[#e8eaf6]">{assigned}/{required}</div>
-          <div className="text-[10px] text-[#8892b0]">Staff Assigned</div>
+          <div className="text-lg font-bold text-[#F8F4FF]">{assigned}/{required}</div>
+          <div className="text-[10px] text-[#D7C4F5]">Staff Assigned</div>
         </div>
         {gap > 0 && (
           <div>
             <div className="text-lg font-bold text-red-400">−{gap}</div>
-            <div className="text-[10px] text-[#8892b0]">Gap</div>
+            <div className="text-[10px] text-[#D7C4F5]">Gap</div>
           </div>
         )}
         <div>
           <div className="text-lg font-bold text-green-400">
             ${event.revenueEstimate.toLocaleString()}
           </div>
-          <div className="text-[10px] text-[#8892b0]">Revenue Est.</div>
+          <div className="text-[10px] text-[#D7C4F5]">Revenue Est.</div>
         </div>
         <div>
           <div className="text-lg font-bold text-orange-400">
             ${event.laborCostEstimate.toLocaleString()}
           </div>
-          <div className="text-[10px] text-[#8892b0]">Labor Cost Est.</div>
+          <div className="text-[10px] text-[#D7C4F5]">Labor Cost Est.</div>
         </div>
       </div>
       <div className="flex flex-wrap gap-1.5">
@@ -82,8 +82,8 @@ function GanttRow({ event }: { event: BEOEvent }) {
 
   return (
     <div className="flex items-center gap-3 py-1">
-      <div className="w-40 shrink-0 text-xs text-[#8892b0] truncate">{event.name}</div>
-      <div className="flex-1 relative h-6 bg-[#22263a] rounded">
+      <div className="w-40 shrink-0 text-xs text-[#D7C4F5] truncate">{event.name}</div>
+      <div className="flex-1 relative h-6 bg-[#2A2848] rounded">
         <div
           className="absolute top-1 h-4 rounded text-[10px] flex items-center px-1 text-white font-medium overflow-hidden"
           style={{
@@ -107,22 +107,22 @@ export default function EventsPage() {
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-[#e8eaf6]">Unified Event Matrix</h1>
-        <p className="text-sm text-[#8892b0] mt-0.5">
+        <h1 className="text-xl font-bold text-[#F8F4FF]">Unified Event Matrix</h1>
+        <p className="text-sm text-[#D7C4F5] mt-0.5">
           BEO-linked execution · Gantt timeline · Staffing engine
         </p>
       </div>
 
       {/* Gantt Timeline */}
       <Card>
-        <div className="text-sm font-semibold text-[#e8eaf6] mb-3">
+        <div className="text-sm font-semibold text-[#F8F4FF] mb-3">
           Gantt Timeline — Week of May 19
         </div>
         <div className="flex items-center gap-3 mb-2">
           <div className="w-40 shrink-0" />
           <div className="flex-1 flex">
             {hours.filter((h) => h % 2 === 0).map((h) => (
-              <div key={h} className="flex-1 text-[10px] text-[#8892b0]">
+              <div key={h} className="flex-1 text-[10px] text-[#D7C4F5]">
                 {h}:00
               </div>
             ))}
@@ -131,7 +131,7 @@ export default function EventsPage() {
         {BEO_EVENTS.map((ev) => (
           <div
             key={ev.id}
-            className={`cursor-pointer rounded transition-colors ${selected?.id === ev.id ? "bg-[#22263a]" : "hover:bg-[#22263a]/50"}`}
+            className={`cursor-pointer rounded transition-colors ${selected?.id === ev.id ? "bg-[#2A2848]" : "hover:bg-[#2A2848]/50"}`}
             onClick={() => setSelected(ev)}
           >
             <GanttRow event={ev} />
@@ -148,15 +148,15 @@ export default function EventsPage() {
               key={ev.id}
               className={`cursor-pointer rounded-lg border p-3 transition-colors ${
                 selected?.id === ev.id
-                  ? "border-[#4f8ef7]/50 bg-[#4f8ef7]/5"
-                  : "border-[#2e3250] bg-[#1a1d27] hover:border-[#4f8ef7]/30"
+                  ? "border-[#A95BEF]/50 bg-[#A95BEF]/5"
+                  : "border-[#3D3A6B] bg-[#22213A] hover:border-[#A95BEF]/30"
               }`}
               onClick={() => setSelected(ev)}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-semibold text-[#e8eaf6]">{ev.name}</div>
-                  <div className="text-[10px] text-[#8892b0] mt-0.5">
+                  <div className="text-xs font-semibold text-[#F8F4FF]">{ev.name}</div>
+                  <div className="text-[10px] text-[#D7C4F5] mt-0.5">
                     {ev.beoNumber} · {ev.date}
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default function EventsPage() {
                 </span>
               </div>
               <div className="flex gap-2 mt-1.5 flex-wrap">
-                <span className="text-[10px] text-[#8892b0]">
+                <span className="text-[10px] text-[#D7C4F5]">
                   {ev.venue} · {ev.guestCount} guests
                 </span>
                 <span className={`text-[10px] px-1 rounded ${RISK_COLOR[ev.riskLevel]}`}>
@@ -181,8 +181,8 @@ export default function EventsPage() {
           <Card className="xl:col-span-3">
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-base font-bold text-[#e8eaf6]">{selected.name}</h2>
-                <div className="text-xs text-[#8892b0] mt-0.5">
+                <h2 className="text-base font-bold text-[#F8F4FF]">{selected.name}</h2>
+                <div className="text-xs text-[#D7C4F5] mt-0.5">
                   {selected.beoNumber} · {selected.venue} · {selected.date} · {selected.startTime}–{selected.endTime}
                 </div>
               </div>
@@ -206,9 +206,9 @@ export default function EventsPage() {
                 { label: "Catering", value: selected.cateringRequired ? "Required" : "Not needed" },
                 { label: "Revenue", value: `$${selected.revenueEstimate.toLocaleString()}` },
               ].map((f) => (
-                <div key={f.label} className="bg-[#22263a] rounded p-2">
-                  <div className="text-[10px] text-[#8892b0]">{f.label}</div>
-                  <div className="text-xs text-[#e8eaf6] font-medium">{String(f.value)}</div>
+                <div key={f.label} className="bg-[#2A2848] rounded p-2">
+                  <div className="text-[10px] text-[#D7C4F5]">{f.label}</div>
+                  <div className="text-xs text-[#F8F4FF] font-medium">{String(f.value)}</div>
                 </div>
               ))}
             </div>
@@ -216,13 +216,13 @@ export default function EventsPage() {
             {selected.notes && (
               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded p-2 mb-4">
                 <div className="text-[10px] font-semibold text-yellow-400 mb-0.5">NOTES</div>
-                <div className="text-xs text-[#e8eaf6]">{selected.notes}</div>
+                <div className="text-xs text-[#F8F4FF]">{selected.notes}</div>
               </div>
             )}
 
             {/* Milestones */}
             <div className="mb-4">
-              <div className="text-xs font-semibold text-[#8892b0] uppercase tracking-wider mb-2">
+              <div className="text-xs font-semibold text-[#D7C4F5] uppercase tracking-wider mb-2">
                 Milestones
               </div>
               <div className="space-y-1.5">
@@ -230,15 +230,15 @@ export default function EventsPage() {
                   <div key={i} className="flex items-center gap-2">
                     <span
                       className={`h-4 w-4 rounded-full flex items-center justify-center shrink-0 ${
-                        m.done ? "bg-green-500/20 text-green-400" : "bg-[#22263a] text-[#8892b0]"
+                        m.done ? "bg-green-500/20 text-green-400" : "bg-[#2A2848] text-[#D7C4F5]"
                       }`}
                     >
                       {m.done ? "✓" : "○"}
                     </span>
-                    <span className={`text-xs flex-1 ${m.done ? "text-[#8892b0] line-through" : "text-[#e8eaf6]"}`}>
+                    <span className={`text-xs flex-1 ${m.done ? "text-[#D7C4F5] line-through" : "text-[#F8F4FF]"}`}>
                       {m.label}
                     </span>
-                    <span className="text-[10px] text-[#8892b0] shrink-0">{m.time}</span>
+                    <span className="text-[10px] text-[#D7C4F5] shrink-0">{m.time}</span>
                     <span
                       className={`text-[10px] px-1 rounded shrink-0 ${
                         DEPT_BG[m.department as Department] ?? "bg-gray-500/20 text-gray-300"

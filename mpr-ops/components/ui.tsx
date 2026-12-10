@@ -4,14 +4,14 @@ import { type ReactNode } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg border border-[#2e3250] bg-[#1a1d27] p-4 ${className}`}>
+    <div className={`rounded-lg border border-[#3D3A6B] bg-[#22213A] p-4 ${className}`}>
       {children}
     </div>
   );
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="text-base font-semibold text-[#e8eaf6] mb-4">{children}</h2>;
+  return <h2 className="text-base font-semibold text-[#F8F4FF] mb-4">{children}</h2>;
 }
 
 export function Badge({
@@ -22,13 +22,13 @@ export function Badge({
   color?: "red" | "yellow" | "green" | "blue" | "purple" | "orange" | "default";
 }) {
   const colors = {
-    red: "bg-red-500/20 text-red-300",
+    red: "bg-[#FF3FB8]/20 text-[#FF3FB8]",
     yellow: "bg-yellow-500/20 text-yellow-300",
     green: "bg-green-500/20 text-green-300",
-    blue: "bg-blue-500/20 text-blue-300",
-    purple: "bg-purple-500/20 text-purple-300",
+    blue: "bg-[#9EC5FF]/20 text-[#9EC5FF]",
+    purple: "bg-[#A95BEF]/20 text-[#A95BEF]",
     orange: "bg-orange-500/20 text-orange-300",
-    default: "bg-[#22263a] text-[#8892b0]",
+    default: "bg-[#2A2848] text-[#D7C4F5]",
   };
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${colors[color]}`}>

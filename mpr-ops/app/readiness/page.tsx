@@ -17,13 +17,13 @@ function ReadinessScore({ items }: { items: DepartmentReadiness["items"] }) {
         <div className={`text-2xl font-bold ${pct >= 90 ? "text-green-400" : pct >= 70 ? "text-yellow-400" : "text-red-400"}`}>
           {pct}%
         </div>
-        <div className="text-[10px] text-[#8892b0]">{done}/{total} complete</div>
+        <div className="text-[10px] text-[#D7C4F5]">{done}/{total} complete</div>
       </div>
       <div>
         <div className={`text-lg font-bold ${critDone === critTotal ? "text-green-400" : "text-red-400"}`}>
           {critDone}/{critTotal}
         </div>
-        <div className="text-[10px] text-[#8892b0]">Critical items</div>
+        <div className="text-[10px] text-[#D7C4F5]">Critical items</div>
       </div>
     </div>
   );
@@ -51,8 +51,8 @@ export default function ReadinessPage() {
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-[#e8eaf6]">Operational Readiness</h1>
-          <p className="text-sm text-[#8892b0] mt-0.5">
+          <h1 className="text-xl font-bold text-[#F8F4FF]">Operational Readiness</h1>
+          <p className="text-sm text-[#D7C4F5] mt-0.5">
             Department shift checklists · AM / PM / Overnight
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function ReadinessPage() {
           <div className={`text-3xl font-bold ${overallScore >= 90 ? "text-green-400" : overallScore >= 70 ? "text-yellow-400" : "text-red-400"}`}>
             {overallScore}%
           </div>
-          <div className="text-xs text-[#8892b0]">Resort Readiness Score</div>
+          <div className="text-xs text-[#D7C4F5]">Resort Readiness Score</div>
         </div>
       </div>
 
@@ -68,7 +68,7 @@ export default function ReadinessPage() {
       {criticalGaps.some((r) => r.department === "Housekeeping") && (
         <div className="rounded-lg border border-red-500/60 bg-red-500/10 p-3 flex items-center gap-3">
           <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse shrink-0" />
-          <div className="text-xs text-[#e8eaf6]">
+          <div className="text-xs text-[#F8F4FF]">
             <span className="font-bold text-red-400">[AUTOMATION RULE 2 TRIGGERED]</span> Housekeeping
             critical checklist incomplete + arrival window within 2 hours. Escalation level: RED.
           </div>
@@ -87,12 +87,12 @@ export default function ReadinessPage() {
               key={r.department}
               className={`cursor-pointer rounded-lg border p-3 transition-colors ${
                 isActive
-                  ? "border-[#4f8ef7]/60 bg-[#4f8ef7]/5"
+                  ? "border-[#A95BEF]/60 bg-[#A95BEF]/5"
                   : hasCritGap
                   ? "border-red-500/40 bg-red-500/5 hover:border-red-500/60"
                   : pct >= 90
                   ? "border-green-500/30 bg-green-500/5 hover:border-green-500/50"
-                  : "border-[#2e3250] bg-[#1a1d27] hover:border-[#4f8ef7]/30"
+                  : "border-[#3D3A6B] bg-[#22213A] hover:border-[#A95BEF]/30"
               }`}
               onClick={() => setSelected(r)}
             >
@@ -102,12 +102,12 @@ export default function ReadinessPage() {
               <div className={`text-xl font-bold ${pct >= 90 ? "text-green-400" : pct >= 70 ? "text-yellow-400" : "text-red-400"}`}>
                 {pct}%
               </div>
-              <div className="text-[10px] text-[#8892b0]">{done}/{r.items.length} done</div>
+              <div className="text-[10px] text-[#D7C4F5]">{done}/{r.items.length} done</div>
               {hasCritGap && <div className="text-[9px] text-red-400 font-bold mt-1">CRIT GAP</div>}
               {!r.submittedBy && (
                 <div className="text-[9px] text-yellow-400 mt-0.5">Not submitted</div>
               )}
-              <div className="mt-2 w-full h-1 bg-[#22263a] rounded-full overflow-hidden">
+              <div className="mt-2 w-full h-1 bg-[#2A2848] rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full ${pct >= 90 ? "bg-green-500" : pct >= 70 ? "bg-yellow-400" : "bg-red-500"}`}
                   style={{ width: `${pct}%` }}
@@ -123,8 +123,8 @@ export default function ReadinessPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-sm font-semibold text-[#e8eaf6]">{selected.department}</div>
-              <div className="text-[10px] text-[#8892b0]">
+              <div className="text-sm font-semibold text-[#F8F4FF]">{selected.department}</div>
+              <div className="text-[10px] text-[#D7C4F5]">
                 {selected.shift} Shift · {selected.date}
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function ReadinessPage() {
                       ? "border-green-500/30 bg-green-500/5"
                       : item.critical
                       ? "border-red-500/40 bg-red-500/5 hover:bg-red-500/10"
-                      : "border-[#2e3250] hover:bg-[#22263a]"
+                      : "border-[#3D3A6B] hover:bg-[#2A2848]"
                   }`}
                   onClick={() => setItems((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
                 >
@@ -162,13 +162,13 @@ export default function ReadinessPage() {
                     className={`h-4 w-4 rounded border flex items-center justify-center shrink-0 mt-0.5 text-[10px] ${
                       done
                         ? "bg-green-500 border-green-500 text-white"
-                        : "border-[#2e3250] text-transparent"
+                        : "border-[#3D3A6B] text-transparent"
                     }`}
                   >
                     ✓
                   </div>
                   <div className="flex-1">
-                    <div className={`text-xs ${done ? "text-[#8892b0] line-through" : "text-[#e8eaf6]"}`}>
+                    <div className={`text-xs ${done ? "text-[#D7C4F5] line-through" : "text-[#F8F4FF]"}`}>
                       {item.label}
                     </div>
                     {item.critical && (
@@ -183,7 +183,7 @@ export default function ReadinessPage() {
 
         {/* Critical gaps summary */}
         <Card>
-          <div className="text-sm font-semibold text-[#e8eaf6] mb-3">Resort-Wide Critical Gaps</div>
+          <div className="text-sm font-semibold text-[#F8F4FF] mb-3">Resort-Wide Critical Gaps</div>
           {criticalGaps.length === 0 ? (
             <div className="text-center py-8">
               <div className="text-3xl mb-2">✅</div>
@@ -205,7 +205,7 @@ export default function ReadinessPage() {
                     </div>
                     <ul className="space-y-1">
                       {gaps.map((g) => (
-                        <li key={g.id} className="text-xs text-[#e8eaf6] flex items-center gap-1.5">
+                        <li key={g.id} className="text-xs text-[#F8F4FF] flex items-center gap-1.5">
                           <span className="text-red-400 shrink-0">✗</span>
                           {g.label}
                         </li>
@@ -218,11 +218,11 @@ export default function ReadinessPage() {
           )}
 
           {/* Automation reminder */}
-          <div className="mt-4 border-t border-[#2e3250] pt-4">
-            <div className="text-[10px] font-semibold text-[#8892b0] uppercase mb-2">
+          <div className="mt-4 border-t border-[#3D3A6B] pt-4">
+            <div className="text-[10px] font-semibold text-[#D7C4F5] uppercase mb-2">
               Automation Rules
             </div>
-            <div className="space-y-1.5 text-[10px] text-[#8892b0]">
+            <div className="space-y-1.5 text-[10px] text-[#D7C4F5]">
               <div>
                 <span className="text-yellow-400 font-bold">Rule 2:</span> IF housekeeping delay AND
                 arrivals &lt;2hrs → Escalation RED

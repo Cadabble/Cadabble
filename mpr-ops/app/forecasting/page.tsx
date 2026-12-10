@@ -27,8 +27,8 @@ const CUSTOM_TOOLTIP = ({ active, payload, label }: {
 }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded bg-[#22263a] border border-[#2e3250] p-2 text-[10px]">
-      <div className="font-semibold text-[#e8eaf6] mb-1">{label}</div>
+    <div className="rounded bg-[#2A2848] border border-[#3D3A6B] p-2 text-[10px]">
+      <div className="font-semibold text-[#F8F4FF] mb-1">{label}</div>
       {payload.map((p) => (
         <div key={p.name} style={{ color: p.color }}>
           {p.name}: {p.value}
@@ -73,20 +73,20 @@ export default function ForecastingPage() {
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-[#e8eaf6]">Labor Forecast</h1>
-          <p className="text-sm text-[#8892b0] mt-0.5">
+          <h1 className="text-xl font-bold text-[#F8F4FF]">Labor Forecast</h1>
+          <p className="text-sm text-[#D7C4F5] mt-0.5">
             7-day operational demand prediction · Staffing recommendations
           </p>
         </div>
         <div className="flex gap-4">
           {[
-            { label: "Avg Occupancy", value: `${avgOcc}%`, color: "text-[#4f8ef7]" },
+            { label: "Avg Occupancy", value: `${avgOcc}%`, color: "text-[#A95BEF]" },
             { label: "Peak Day", value: peakDay.dayOfWeek, color: "text-orange-400" },
             { label: "Weekend Revenue", value: `$${(weekendRevenue / 1000).toFixed(0)}k`, color: "text-green-400" },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className={`text-lg font-bold ${s.color}`}>{s.value}</div>
-              <div className="text-[10px] text-[#8892b0]">{s.label}</div>
+              <div className="text-[10px] text-[#D7C4F5]">{s.label}</div>
             </div>
           ))}
         </div>
@@ -94,18 +94,18 @@ export default function ForecastingPage() {
 
       {/* Occupancy + Guest forecast */}
       <Card>
-        <div className="text-sm font-semibold text-[#e8eaf6] mb-4">
+        <div className="text-sm font-semibold text-[#F8F4FF] mb-4">
           7-Day Occupancy & Guest Forecast
         </div>
         <ResponsiveContainer width="100%" height={200}>
           <LineChart data={occupancyData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#2e3250" />
-            <XAxis dataKey="day" tick={{ fill: "#8892b0", fontSize: 11 }} />
-            <YAxis yAxisId="left" tick={{ fill: "#8892b0", fontSize: 11 }} />
-            <YAxis yAxisId="right" orientation="right" tick={{ fill: "#8892b0", fontSize: 11 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#3D3A6B" />
+            <XAxis dataKey="day" tick={{ fill: "#D7C4F5", fontSize: 11 }} />
+            <YAxis yAxisId="left" tick={{ fill: "#D7C4F5", fontSize: 11 }} />
+            <YAxis yAxisId="right" orientation="right" tick={{ fill: "#D7C4F5", fontSize: 11 }} />
             <Tooltip content={<CUSTOM_TOOLTIP />} />
-            <Legend wrapperStyle={{ fontSize: 11, color: "#8892b0" }} />
-            <Line yAxisId="left" type="monotone" dataKey="occupancy" stroke="#4f8ef7" strokeWidth={2} dot={true} name="Occupancy %" />
+            <Legend wrapperStyle={{ fontSize: 11, color: "#D7C4F5" }} />
+            <Line yAxisId="left" type="monotone" dataKey="occupancy" stroke="#A95BEF" strokeWidth={2} dot={true} name="Occupancy %" />
             <Line yAxisId="right" type="monotone" dataKey="guests" stroke="#36d399" strokeWidth={2} dot={true} name="Guest Count" />
           </LineChart>
         </ResponsiveContainer>
@@ -113,38 +113,38 @@ export default function ForecastingPage() {
 
       {/* Staffing recommendation vs scheduled */}
       <Card>
-        <div className="text-sm font-semibold text-[#e8eaf6] mb-4">
+        <div className="text-sm font-semibold text-[#F8F4FF] mb-4">
           Staffing Requirement vs Scheduled (Key Departments)
         </div>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={coverageData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#2e3250" />
-            <XAxis dataKey="day" tick={{ fill: "#8892b0", fontSize: 11 }} />
-            <YAxis tick={{ fill: "#8892b0", fontSize: 11 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#3D3A6B" />
+            <XAxis dataKey="day" tick={{ fill: "#D7C4F5", fontSize: 11 }} />
+            <YAxis tick={{ fill: "#D7C4F5", fontSize: 11 }} />
             <Tooltip content={<CUSTOM_TOOLTIP />} />
-            <Legend wrapperStyle={{ fontSize: 10, color: "#8892b0" }} />
+            <Legend wrapperStyle={{ fontSize: 10, color: "#D7C4F5" }} />
             {DEPTS_TO_SHOW.flatMap((dept) => [
               <Bar key={`${dept}-req`} dataKey={`${dept} Required`} fill={DEPT_COLORS[dept]} opacity={0.5} />,
               <Bar key={`${dept}-sched`} dataKey={`${dept} Scheduled`} fill={DEPT_COLORS[dept]} opacity={1} />,
             ])}
           </BarChart>
         </ResponsiveContainer>
-        <div className="text-[10px] text-[#8892b0] mt-2">
+        <div className="text-[10px] text-[#D7C4F5] mt-2">
           Solid = Scheduled · Faded = Required. Gap indicates understaffing risk.
         </div>
       </Card>
 
       {/* Daily forecast table */}
       <Card>
-        <div className="text-sm font-semibold text-[#e8eaf6] mb-3">Daily Staffing Forecast Table</div>
+        <div className="text-sm font-semibold text-[#F8F4FF] mb-3">Daily Staffing Forecast Table</div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b border-[#2e3250]">
-                <th className="text-left py-2 text-[#8892b0]">Day</th>
-                <th className="text-center py-2 text-[#8892b0]">Occ %</th>
-                <th className="text-center py-2 text-[#8892b0]">Guests</th>
-                <th className="text-center py-2 text-[#8892b0]">Events</th>
+              <tr className="border-b border-[#3D3A6B]">
+                <th className="text-left py-2 text-[#D7C4F5]">Day</th>
+                <th className="text-center py-2 text-[#D7C4F5]">Occ %</th>
+                <th className="text-center py-2 text-[#D7C4F5]">Guests</th>
+                <th className="text-center py-2 text-[#D7C4F5]">Events</th>
                 {DEPTS_TO_SHOW.map((d) => (
                   <th key={d} className="text-center py-2">
                     <span className={`text-[9px] px-1 rounded ${DEPT_BG[d] ?? "bg-gray-500/20 text-gray-300"}`}>
@@ -152,7 +152,7 @@ export default function ForecastingPage() {
                     </span>
                   </th>
                 ))}
-                <th className="text-right py-2 text-[#8892b0]">Alert</th>
+                <th className="text-right py-2 text-[#D7C4F5]">Alert</th>
               </tr>
             </thead>
             <tbody>
@@ -162,24 +162,24 @@ export default function ForecastingPage() {
                 );
                 const isHighPressure = day.predictedOccupancy >= 90;
                 return (
-                  <tr key={day.date} className="border-b border-[#2e3250]/50">
+                  <tr key={day.date} className="border-b border-[#3D3A6B]/50">
                     <td className="py-2">
-                      <div className="font-medium text-[#e8eaf6]">{day.dayOfWeek}</div>
-                      <div className="text-[10px] text-[#8892b0]">{day.date.slice(5)}</div>
+                      <div className="font-medium text-[#F8F4FF]">{day.dayOfWeek}</div>
+                      <div className="text-[10px] text-[#D7C4F5]">{day.date.slice(5)}</div>
                     </td>
                     <td className="py-2 text-center">
-                      <span className={`font-bold ${day.predictedOccupancy >= 90 ? "text-orange-400" : "text-[#e8eaf6]"}`}>
+                      <span className={`font-bold ${day.predictedOccupancy >= 90 ? "text-orange-400" : "text-[#F8F4FF]"}`}>
                         {day.predictedOccupancy}%
                       </span>
                     </td>
-                    <td className="py-2 text-center text-[#e8eaf6]">{day.predictedGuests}</td>
+                    <td className="py-2 text-center text-[#F8F4FF]">{day.predictedGuests}</td>
                     <td className="py-2 text-center">
                       {day.eventsCount > 0 ? (
                         <span className="bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded text-[10px]">
                           {day.eventsCount}
                         </span>
                       ) : (
-                        <span className="text-[#8892b0]">—</span>
+                        <span className="text-[#D7C4F5]">—</span>
                       )}
                     </td>
                     {DEPTS_TO_SHOW.map((d) => {
@@ -189,9 +189,9 @@ export default function ForecastingPage() {
                       return (
                         <td key={d} className="py-2 text-center">
                           <div className="flex items-center justify-center gap-0.5">
-                            <span className="text-[#e8eaf6]">{sched}</span>
-                            <span className="text-[#8892b0]">/</span>
-                            <span className="text-[#8892b0]">{req}</span>
+                            <span className="text-[#F8F4FF]">{sched}</span>
+                            <span className="text-[#D7C4F5]">/</span>
+                            <span className="text-[#D7C4F5]">{req}</span>
                           </div>
                           {gap > 0 && (
                             <div className="text-[9px] text-red-400 font-bold">−{gap}</div>

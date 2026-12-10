@@ -11,29 +11,29 @@ import type {
 } from "./types";
 
 export const DEPT_COLORS: Record<Department, string> = {
-  "Front Desk": "#f97316",
-  "F&B": "#3b82f6",
-  "Housekeeping": "#a855f7",
-  "Maintenance": "#92400e",
-  "Activities": "#84cc16",
+  "Front Desk": "#FF3FB8",
+  "F&B": "#A95BEF",
+  "Housekeeping": "#7835D4",
+  "Maintenance": "#fb923c",
+  "Activities": "#9EC5FF",
   "Security": "#ef4444",
-  "Kitchen": "#14b8a6",
-  "Ski Operations": "#0ea5e9",
+  "Kitchen": "#36d399",
+  "Ski Operations": "#D7C4F5",
   "Sales": "#22c55e",
-  "AV/IT": "#6b7280",
+  "AV/IT": "#8b7ec8",
 };
 
 export const DEPT_BG: Record<Department, string> = {
-  "Front Desk": "bg-orange-500/20 text-orange-300",
-  "F&B": "bg-blue-500/20 text-blue-300",
-  "Housekeeping": "bg-purple-500/20 text-purple-300",
-  "Maintenance": "bg-amber-900/40 text-amber-400",
-  "Activities": "bg-lime-500/20 text-lime-300",
+  "Front Desk": "bg-[#FF3FB8]/20 text-[#FF3FB8]",
+  "F&B": "bg-[#A95BEF]/20 text-[#A95BEF]",
+  "Housekeeping": "bg-[#7835D4]/20 text-[#D7C4F5]",
+  "Maintenance": "bg-orange-500/20 text-orange-300",
+  "Activities": "bg-[#9EC5FF]/20 text-[#9EC5FF]",
   "Security": "bg-red-500/20 text-red-300",
-  "Kitchen": "bg-teal-500/20 text-teal-300",
-  "Ski Operations": "bg-sky-500/20 text-sky-300",
+  "Kitchen": "bg-emerald-500/20 text-emerald-300",
+  "Ski Operations": "bg-[#D7C4F5]/20 text-[#D7C4F5]",
   "Sales": "bg-green-500/20 text-green-300",
-  "AV/IT": "bg-gray-500/20 text-gray-300",
+  "AV/IT": "bg-[#8b7ec8]/20 text-[#D7C4F5]",
 };
 
 export const SKILLS: Skill[] = [
